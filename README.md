@@ -1,0 +1,53 @@
+# OncoVar
+
+A Nextflow pipeline for somatic variant analysis of matched tumor-normal exomes, modelled on clinical laboratory practice.
+
+> **Status:** work in progress. Phase 1 of 6, no runnable release yet.
+>
+> **Research and education only.** The data come from public cell lines, not from patients. Not for diagnostic use.
+
+## Goal
+
+OncoVar takes raw sequencing reads from a tumor and a matched normal sample, and aims to produce:
+
+1. a quality control decision (PASS / WARN / FAIL) against published thresholds,
+2. somatic variants, copy number changes and microsatellite status,
+3. a validation report measured against a reference truth set,
+4. a short, structured molecular report.
+
+## Planned workflow
+
+```mermaid
+flowchart TD
+    A[Tumor and normal FASTQ] --> B[Read processing]
+    B --> C{Quality control}
+    C --> D[Somatic variants]
+    C --> E[Copy number]
+    C --> F[MSI]
+    D --> G[Validation against truth set]
+    D --> H[Interpretation]
+    E --> H
+    F --> H
+    H --> I[Molecular report]
+```
+
+## Data
+
+The pipeline is developed on the SEQC2 reference pair HCC1395 (tumor) and HCC1395BL (normal), described in [Fang et al., 2021](https://link.springer.com/article/10.1038/s41587-021-00993-6). Sources and checksums are recorded in [docs/data.md](docs/data.md).
+
+## Roadmap
+
+- [ ] Phase 1: environment, data and reference results
+- [ ] Phase 2: manual analysis of chromosome 1
+- [ ] Phase 3: Nextflow pipeline, containers and automated QC
+- [ ] Phase 4: whole exome run and analytical validation
+- [ ] Phase 5: biomarkers and molecular report
+- [ ] Phase 6: documentation, independent sample and v1.0.0
+
+## Environment
+
+Setup and tool versions are described in [docs/environment.md](docs/environment.md).
+
+## License
+
+[MIT](LICENSE)

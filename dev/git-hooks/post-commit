@@ -1,0 +1,6 @@
+#!/bin/bash
+# Add the latest commit to the top of the "COMPLETE" list in STATUS.md.
+cd "$(git rev-parse --show-toplevel)" || exit 0
+[ -f STATUS.md ] || exit 0
+export LINE="- $(date +%F): $(git log -1 --format=%s)"
+awk '{print} /^## COMPLETE/ {getline; print; print ENVIRON["LINE"]}' STATUS.md > STATUS.tmp && mv STATUS.tmp STATUS.md

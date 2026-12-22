@@ -1,0 +1,21 @@
+# Nextflow
+work/
+.nextflow*
+results/
+test_sarek/
+
+# Large data files
+/data/
+*.fastq.gz
+*.bam
+*.bai
+
+# Python
+__pycache__/
+.venv/
+
+# Local notes
+CLAUDE.md
+STATUS.md
+STATUS.tmp
+*:Zone.Identifier
