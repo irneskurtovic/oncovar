@@ -9,6 +9,7 @@ test_sarek/
 *.fastq.gz
 *.bam
 *.bai
+!tests/data/**
 
 # Python
 __pycache__/
