@@ -2,7 +2,7 @@
 
 A Nextflow pipeline for somatic variant analysis of matched tumor-normal exomes, modelled on clinical laboratory practice.
 
-> **Status:** work in progress. Phase 1 of 6, no runnable release yet.
+> **Status:** work in progress. Phase 2 of 6, no runnable release yet.
 >
 > **Research and education only.** The data come from public cell lines, not from patients. Not for diagnostic use.
 
@@ -37,7 +37,7 @@ The pipeline is developed on the SEQC2 reference pair HCC1395 (tumor) and HCC139
 
 ## Roadmap
 
-- [ ] Phase 1: environment, data and reference results
+- [x] Phase 1: environment, data and reference results
 - [ ] Phase 2: manual analysis of chromosome 1
 - [ ] Phase 3: Nextflow pipeline, containers and automated QC
 - [ ] Phase 4: whole exome run and analytical validation
