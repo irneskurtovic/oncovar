@@ -44,6 +44,8 @@ The pipeline is developed on the SEQC2 reference pair HCC1395 (tumor) and HCC139
 - [ ] Phase 5: biomarkers and molecular report
 - [ ] Phase 6: documentation, independent sample and v1.0.0
 
+First result (manual run, chr1 only): 142 of 152 truth set variants found (recall 93.4%), precision 95.3%. The tumor sample fails the coverage threshold, see [step 9](docs/manual_run.md#step-9-comparison-with-the-truth-set).
+
 ## Run the pipeline
 
 The pipeline currently has one step: read QC and trimming with fastp. It needs Nextflow, Docker and the chr1 FASTQ files from step 1 of the [manual run](docs/manual_run.md).

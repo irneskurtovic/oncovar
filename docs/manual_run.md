@@ -128,3 +128,34 @@ The result is provisional, because general exome regions were used instead of th
 
 One variant can have several filter reasons.
 The reasons are counted after normalization, which splits the 805 candidates into 888 records with one alternate allele each.
+
+## Step 9: Comparison with the truth set
+
+- **Goal:** measure how many true variants were found and how many calls are false.
+- **Tool and version:** bcftools 1.23.1 (`norm`, `view` and `isec`)
+- **Input:** `results/phase2/mutect2/pass.vcf.gz` from step 8, the SEQC2 truth set v1.2.1, the regions `data/ref/exome_chr1.bed` and the SEQC2 high-confidence regions v1.2
+- **Output:** `results/phase2/benchmark/calls.vcf.gz`, `truth.vcf.gz` and the comparison in `isec/`
+- **Result:** 142 of 152 truth set variants were found.
+
+| Type | Found | Missed | False | Recall (95% CI) | Precision |
+| --- | --- | --- | --- | --- | --- |
+| SNV | 135 | 10 | 4 | 93.1% (87.8-96.2) | 97.1% |
+| Indel | 7 | 0 | 3 | 100% (64.6-100) | 70.0% |
+| Total | 142 | 10 | 7 | 93.4% (88.3-96.4) | 95.3% |
+
+The confidence intervals use the Wilson method. The number of indels is very small, so their values are uncertain.
+
+Only variants inside both the exome regions and the high-confidence regions are evaluated.
+Of the 212 PASS variants, 65 are outside these regions and are not counted.
+The other 147 give 149 calls, because two double-base variants were split into single bases.
+
+Why 10 variants were missed:
+
+- **5 were found by Mutect2 but removed by the filter.** Their VAF is 4-10%, calculated from the read counts (AD).
+- **4 have only 0-2 supporting reads in the tumor**, counted with bcftools mpileup.
+- **1 (chr1:87329086 C>T) was not called, because the normal sample has too few reads there.** bcftools mpileup counts 7 normal reads and 14 of 24 alternate tumor reads. Mutect2 counts 6 normal reads and 13 of 23 (57%), with NLOD=1.81, and the default limit is 2.2. With `--normal-lod 1.5` the variant was called, which confirms the reason. The default was not changed.
+
+Limitations:
+
+- The mean tumor coverage is 88x and the BfArM threshold is 200x, so the tumor sample fails this check.
+- This is only chr1, and the comparison was made with bcftools, not with a dedicated benchmarking tool.
