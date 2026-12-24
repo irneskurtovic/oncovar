@@ -48,13 +48,13 @@ First result (manual run, chr1 only): 142 of 152 truth set variants found (recal
 
 ## Run the pipeline
 
-The pipeline currently has one step: read QC and trimming with fastp. It needs Nextflow, Docker and the chr1 FASTQ files from step 1 of the [manual run](docs/manual_run.md).
+The pipeline currently has two steps: read QC and trimming with fastp, and alignment with bwa-mem2. It needs Nextflow, Docker, the chr1 FASTQ files from step 1 of the [manual run](docs/manual_run.md), and the reference `data/ref/chr1.fa` with its bwa-mem2 index.
 
 ```bash
 nextflow run main.nf -c conf/laptop.config
 ```
 
-The samples are listed in `assets/samplesheet_chr1.csv`. The fastp reports are written to `results/pipeline/fastp/`.
+The samples are listed in `assets/samplesheet_chr1.csv`. The fastp reports are written to `results/pipeline/fastp/` and the alignment statistics to `results/pipeline/alignment/`.
 
 ## Environment
 
