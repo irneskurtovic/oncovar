@@ -2,7 +2,7 @@
 
 A Nextflow pipeline for somatic variant analysis of matched tumor-normal exomes, modelled on clinical laboratory practice.
 
-> **Status:** work in progress. Phase 2 of 6, no runnable release yet.
+> **Status:** work in progress. Phase 3 of 6, no runnable release yet.
 >
 > **Research and education only.** The data come from public cell lines, not from patients. Not for diagnostic use.
 
@@ -38,11 +38,21 @@ The pipeline is developed on the SEQC2 reference pair HCC1395 (tumor) and HCC139
 ## Roadmap
 
 - [x] Phase 1: environment, data and reference results
-- [ ] Phase 2: manual analysis of chromosome 1
-- [ ] Phase 3: Nextflow pipeline, containers and automated QC
+- [x] Phase 2: manual analysis of chromosome 1
+- [ ] Phase 3: Nextflow pipeline, containers and automated QC (in progress)
 - [ ] Phase 4: whole exome run and analytical validation
 - [ ] Phase 5: biomarkers and molecular report
 - [ ] Phase 6: documentation, independent sample and v1.0.0
+
+## Run the pipeline
+
+The pipeline currently has one step: read QC and trimming with fastp. It needs Nextflow, Docker and the chr1 FASTQ files from step 1 of the [manual run](docs/manual_run.md).
+
+```bash
+nextflow run main.nf -c conf/laptop.config
+```
+
+The samples are listed in `assets/samplesheet_chr1.csv`. The fastp reports are written to `results/pipeline/fastp/`.
 
 ## Environment
 
