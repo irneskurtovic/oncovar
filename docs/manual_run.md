@@ -84,3 +84,47 @@ fastp estimated only 7.8% for the tumor, because it compares sequences and not a
 The thresholds are the BfArM values for tumor-normal exomes. They were not changed.
 The analysis continues for training only.
 The result is provisional, because general exome regions were used instead of the capture kit regions.
+
+## Step 6: Base quality recalibration
+
+- **Goal:** correct systematic errors in the base quality scores, because the variant caller uses these scores.
+- **Tool and version:** GATK 4.7.0.0 (`BaseRecalibrator` and `ApplyBQSR`)
+- **Input:** `data/bam/{tumor,normal}.markdup.bam`, the reference `data/ref/chr1.fa` and the known sites `data/ref/dbsnp.chr1.vcf.gz` (dbSNP 146) and `data/ref/mills.chr1.vcf.gz` (Mills indels), chr1 only
+- **Output:** `data/bam/{tumor,normal}.recal.bam` and the tables `results/phase2/bqsr/{tumor,normal}.table`
+- **Result:** the reported quality was slightly too high in both samples.
+
+| Average base quality | Tumor | Normal |
+| --- | --- | --- |
+| Reported | 32.8 | 32.5 |
+| Measured | 32 | 31 |
+
+## Step 7: Variant calling
+
+- **Goal:** find candidate somatic variants by comparing the tumor with the matched normal.
+- **Tool and version:** GATK Mutect2 4.7.0.0, tumor-normal mode
+- **Input:** `data/bam/{tumor,normal}.recal.bam`, the reference `data/ref/chr1.fa`, the regions `data/ref/exome_chr1.bed` with 100 bp padding, and the resources `data/ref/gnomad.chr1.vcf.gz` (af-only gnomAD) and `data/ref/pon.chr1.vcf.gz` (1000 Genomes panel of normals), chr1 only
+- **Output:** `results/phase2/mutect2/raw.vcf.gz` and `results/phase2/mutect2/f1r2.tar.gz` (read orientation counts for step 8)
+- **Result:** 805 raw candidates. All three variants from the [manual review](manual_review.md) were found.
+
+| Variant | Tumor AD (reference, alternate) |
+| --- | --- |
+| chr1:1049980 | 0, 78 |
+| chr1:1574734 | 0, 33 |
+| chr1:12001578 | 54, 7 |
+
+## Step 8: Filtering and normalization
+
+- **Goal:** remove likely artifacts and germline variants, and write each variant in a standard form.
+- **Tool and version:** GATK 4.7.0.0 (`LearnReadOrientationModel`, `CalculateContamination` and `FilterMutectCalls`), then bcftools 1.23.1 (`norm` and `view`)
+- **Input:** `raw.vcf.gz` and `f1r2.tar.gz` from step 7, the pileup tables `results/phase2/mutect2/{tumor,normal}.pileups.table` and the reference `data/ref/chr1.fa`
+- **Output:** `results/phase2/mutect2/filtered.vcf.gz`, `norm.vcf.gz` (all variants, normalized) and `pass.vcf.gz` (PASS variants only)
+- **Result:** 212 PASS variants. The estimated contamination is 0.05%.
+
+| Most common filter reasons | Variants |
+| --- | --- |
+| `normal_artifact` | 449 |
+| `weak_evidence` | 351 |
+| `strand_bias` | 211 |
+
+One variant can have several filter reasons.
+The reasons are counted after normalization, which splits the 805 candidates into 888 records with one alternate allele each.

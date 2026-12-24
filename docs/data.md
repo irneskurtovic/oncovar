@@ -15,3 +15,11 @@ Data files are stored in `data/` and are not tracked by Git.
 | `high-confidence_sINDEL_sSNV_in_HC_regions_v1.2.1.merged.vcf.gz` | SEQC2 truth set: somatic SNVs and indels in high-confidence regions | <https://storage.googleapis.com/deepvariant/deepsomatic-case-studies/SEQC2-S1395-truth/high-confidence_sINDEL_sSNV_in_HC_regions_v1.2.1.merged.vcf.gz> | v1.2.1 | `05635d0ee91846baef9937c1d0ae477e` |
 | `high-confidence_sINDEL_sSNV_in_HC_regions_v1.2.1.merged.vcf.gz.tbi` | Index of the truth set VCF | <https://storage.googleapis.com/deepvariant/deepsomatic-case-studies/SEQC2-S1395-truth/high-confidence_sINDEL_sSNV_in_HC_regions_v1.2.1.merged.vcf.gz.tbi> | v1.2.1 | `7faf0ecc069b0983ff25791356899eeb` |
 | `seqc2_hg38.exome_regions.bed` | SEQC2 exome regions, hg38 | <https://storage.googleapis.com/deepvariant/deepsomatic-case-studies/SEQC2-S1395-truth/seqc2_hg38.exome_regions.bed> | not stated | `435ef6141afc625085498e4d66707443` |
+| `dbsnp.chr1.vcf.gz` | dbSNP known variants, chr1 | <https://ngi-igenomes.s3.eu-west-1.amazonaws.com/igenomes/Homo_sapiens/GATK/GRCh38/Annotation/GATKBundle/dbsnp_146.hg38.vcf.gz> | 146 | `d1db187ba8636888b3d9a3748e6cfa2c` |
+| `mills.chr1.vcf.gz` | Mills and 1000 Genomes known indels, chr1 | <https://ngi-igenomes.s3.eu-west-1.amazonaws.com/igenomes/Homo_sapiens/GATK/GRCh38/Annotation/GATKBundle/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz> | not stated | `3b4e9f852ab8a274c8c8ba277f53381e` |
+| `gnomad.chr1.vcf.gz` | gnomAD germline allele frequencies (af-only), chr1 | <https://ngi-igenomes.s3.eu-west-1.amazonaws.com/igenomes/Homo_sapiens/GATK/GRCh38/Annotation/GATKBundle/af-only-gnomad.hg38.vcf.gz> | not stated | `9eb9f54b20ac9f9e23ab4e016c3060b5` |
+| `pon.chr1.vcf.gz` | 1000 Genomes panel of normals, chr1 | <https://ngi-igenomes.s3.eu-west-1.amazonaws.com/igenomes/Homo_sapiens/GATK/GRCh38/Annotation/GATKBundle/1000g_pon.hg38.vcf.gz> | not stated | `1a86b484719b1af76f746dd7f4c4db92` |
+
+For the last four files, only chr1 was extracted from the source with bcftools 1.23.1 (`view -r chr1`).
+Their MD5 values belong to the local chr1 files, not to the full source files.
+A new extraction gives a different MD5, because bcftools writes the date into the file header.
