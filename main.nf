@@ -7,11 +7,30 @@ include { MOSDEPTH } from './modules/local/mosdepth'
 include { BQSR } from './modules/local/bqsr'
 include { MUTECT2 } from './modules/local/mutect2'
 include { FILTERMUTECTCALLS } from './modules/local/filtermutectcalls'
+include { LEFTALIGNANDTRIMVARIANTS } from './modules/local/leftalignandtrimvariants'
 
 workflow {
-    reads = channel.fromPath(params.input)
-        .splitCsv(header: true)
+    rows = file(params.input).splitCsv(header: true, strip: true)
+
+    // Stop at the start if the samplesheet is not complete
+    rows.each { row ->
+        if (['patient', 'status', 'sample', 'fastq_1', 'fastq_2'].any { column -> !row[column] }) {
+            error("Every row in ${params.input} needs patient, status, sample, fastq_1 and fastq_2")
+        }
+    }
+    rows.groupBy { row -> row.patient }.each { patient, samples ->
+        if (samples.collect { row -> row.status }.sort() != ['0', '1']) {
+            error("Patient ${patient} needs exactly one normal (status 0) and one tumor (status 1)")
+        }
+    }
+    if (rows.collect { row -> row.sample }.unique().size() != rows.size()) {
+        error("Every sample name in ${params.input} must be unique")
+    }
+
+    reads = channel.fromList(rows)
         .map { row -> tuple(row.sample, file(row.fastq_1), file(row.fastq_2)) }
+    samples = channel.fromList(rows)
+        .map { row -> tuple(row.sample, row.patient, row.status) }
 
     fasta = file(params.fasta)
     index = files("${params.fasta}.*")
@@ -23,17 +42,25 @@ workflow {
     pon = tuple(file(params.pon), file("${params.pon}.tbi"))
     common = tuple(file(params.common), file("${params.common}.tbi"))
 
+    // Every sample on its own
     FASTP(reads)
     BWAMEM2(FASTP.out.reads, fasta, index)
     MARKDUPLICATES(BWAMEM2.out.bam)
     MOSDEPTH(MARKDUPLICATES.out.bam, targets)
     BQSR(MARKDUPLICATES.out.bam, reference, dbsnp, mills)
 
-    // Put the tumor and the normal of the patient together
-    tumor = BQSR.out.bam.filter { sample, _bam, _bai -> sample == 'tumor' }
-    normal = BQSR.out.bam.filter { sample, _bam, _bai -> sample == 'normal' }
-    pair = tumor.combine(normal)
+    // Pair the tumor with the normal of the same patient
+    bams = BQSR.out.bam.join(samples)
+    tumor = bams
+        .filter { _sample, _bam, _bai, _patient, status -> status == '1' }
+        .map { sample, bam, bai, patient, _status -> tuple(patient, sample, bam, bai) }
+    normal = bams
+        .filter { _sample, _bam, _bai, _patient, status -> status == '0' }
+        .map { sample, bam, bai, patient, _status -> tuple(patient, sample, bam, bai) }
+    pairs = tumor.join(normal)
 
-    MUTECT2(pair, reference, targets, gnomad, pon)
-    FILTERMUTECTCALLS(pair, MUTECT2.out.calls, reference, common)
+    // Every patient
+    MUTECT2(pairs, reference, targets, gnomad, pon)
+    FILTERMUTECTCALLS(pairs.join(MUTECT2.out.calls), reference, common)
+    LEFTALIGNANDTRIMVARIANTS(FILTERMUTECTCALLS.out.vcf, reference)
 }

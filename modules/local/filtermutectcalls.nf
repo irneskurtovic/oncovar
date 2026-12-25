@@ -7,14 +7,12 @@ process FILTERMUTECTCALLS {
     memory 8.GB
 
     input:
-    tuple val(tumor), path(tumor_bam), path(tumor_bai), val(normal), path(normal_bam), path(normal_bai)
-    tuple path(vcf), path(vcf_index), path(stats), path(f1r2)
+    tuple val(patient), val(tumor), path(tumor_bam), path(tumor_bai), val(normal), path(normal_bam), path(normal_bai), path(vcf), path(vcf_index), path(stats), path(f1r2)
     tuple path(fasta), path(fai), path(dict)
     tuple path(common), path(common_index)
 
     output:
-    tuple path("*.filtered.vcf.gz"), path("*.filtered.vcf.gz.tbi"), emit: filtered
-    tuple path("*.pass.vcf.gz"), path("*.pass.vcf.gz.tbi"), emit: pass
+    tuple val(patient), path("*.filtered.vcf.gz"), path("*.filtered.vcf.gz.tbi"), emit: vcf
     path "*.contamination.table", emit: contamination
 
     script:
@@ -40,9 +38,5 @@ process FILTERMUTECTCALLS {
         --tumor-segmentation segments.table \\
         --orientation-bias-artifact-priors orientation.tar.gz \\
         -O ${prefix}.filtered.vcf.gz
-
-    # 4. Keep only the variants with PASS
-    gatk --java-options "-Xmx6g" SelectVariants \\
-        -V ${prefix}.filtered.vcf.gz --exclude-filtered -O ${prefix}.pass.vcf.gz
     """
 }
