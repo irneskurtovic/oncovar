@@ -20,6 +20,7 @@ process BWAMEM2 {
     bwa-mem2 mem \\
         -t ${task.cpus} \\
         -K 100000000 \\
+        -Y \\
         -R "@RG\\tID:${sample}\\tSM:${sample}\\tLB:${sample}\\tPL:ILLUMINA" \\
         ${fasta} ${read1} ${read2} \\
         | samtools sort -@ 2 -o ${sample}.sorted.bam -
