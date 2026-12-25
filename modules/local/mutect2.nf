@@ -7,14 +7,14 @@ process MUTECT2 {
     memory 8.GB
 
     input:
-    tuple val(tumor), path(tumor_bam), path(tumor_bai), val(normal), path(normal_bam), path(normal_bai)
+    tuple val(patient), val(tumor), path(tumor_bam), path(tumor_bai), val(normal), path(normal_bam), path(normal_bai)
     tuple path(fasta), path(fai), path(dict)
     path targets
     tuple path(gnomad), path(gnomad_index)
     tuple path(pon), path(pon_index)
 
     output:
-    tuple path("*.raw.vcf.gz"), path("*.raw.vcf.gz.tbi"), path("*.raw.vcf.gz.stats"), path("*.f1r2.tar.gz"), emit: calls
+    tuple val(patient), path("*.raw.vcf.gz"), path("*.raw.vcf.gz.tbi"), path("*.raw.vcf.gz.stats"), path("*.f1r2.tar.gz"), emit: calls
 
     script:
     def prefix = "${tumor}_vs_${normal}"
