@@ -23,3 +23,13 @@ Data files are stored in `data/` and are not tracked by Git.
 For the last four files, only chr1 was extracted from the source with bcftools 1.23.1 (`view -r chr1`).
 Their MD5 values belong to the local chr1 files, not to the full source files.
 A new extraction gives a different MD5, because bcftools writes the date into the file header.
+
+## Derived files
+
+`data/ref/common.chr1.vcf.gz` is not a download. It was made from `gnomad.chr1.vcf.gz` with bcftools 1.23.1 and is used to estimate contamination.
+It keeps SNVs in the exome regions with one alternate allele and an allele frequency between 1% and 20% (17,817 variants):
+
+```bash
+bcftools view -v snps -m2 -M2 -i 'INFO/AF>0.01 && INFO/AF<0.2' \
+    -T data/ref/exome_chr1.bed -Oz -o data/ref/common.chr1.vcf.gz data/ref/gnomad.chr1.vcf.gz
+```

@@ -115,8 +115,8 @@ The result is provisional, because general exome regions were used instead of th
 ## Step 8: Filtering and normalization
 
 - **Goal:** remove likely artifacts and germline variants, and write each variant in a standard form.
-- **Tool and version:** GATK 4.7.0.0 (`LearnReadOrientationModel`, `CalculateContamination` and `FilterMutectCalls`), then bcftools 1.23.1 (`norm` and `view`)
-- **Input:** `raw.vcf.gz` and `f1r2.tar.gz` from step 7, the pileup tables `results/phase2/mutect2/{tumor,normal}.pileups.table` and the reference `data/ref/chr1.fa`
+- **Tool and version:** GATK 4.7.0.0 (`LearnReadOrientationModel`, `GetPileupSummaries`, `CalculateContamination` and `FilterMutectCalls`), then bcftools 1.23.1 (`norm` and `view`)
+- **Input:** `raw.vcf.gz` and `f1r2.tar.gz` from step 7, the common variants `data/ref/common.chr1.vcf.gz` (see [data.md](data.md#derived-files)), the pileup tables `results/phase2/mutect2/{tumor,normal}.pileups.table` made from them, and the reference `data/ref/chr1.fa`
 - **Output:** `results/phase2/mutect2/filtered.vcf.gz`, `norm.vcf.gz` (all variants, normalized) and `pass.vcf.gz` (PASS variants only)
 - **Result:** 212 PASS variants. The estimated contamination is 0.05%.
 

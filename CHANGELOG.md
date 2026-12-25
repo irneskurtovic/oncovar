@@ -12,3 +12,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Pipeline step: alignment with bwa-mem2 and sorting with samtools
 - Pipeline step: duplicate marking with GATK MarkDuplicates
 - Pipeline steps: coverage with mosdepth and base quality recalibration with GATK
+- Pipeline steps: somatic variant calling with GATK Mutect2 and filtering with FilterMutectCalls
