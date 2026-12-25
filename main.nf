@@ -2,6 +2,7 @@
 
 include { FASTP } from './modules/local/fastp'
 include { BWAMEM2 } from './modules/local/bwamem2'
+include { MARKDUPLICATES } from './modules/local/markduplicates'
 
 workflow {
     reads = channel.fromPath(params.input)
@@ -13,4 +14,5 @@ workflow {
 
     FASTP(reads)
     BWAMEM2(FASTP.out.reads, fasta, index)
+    MARKDUPLICATES(BWAMEM2.out.bam)
 }

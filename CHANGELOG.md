@@ -10,3 +10,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Project structure, documentation and environment check
 - Nextflow pipeline with a first step: read QC and trimming with fastp
 - Pipeline step: alignment with bwa-mem2 and sorting with samtools
+- Pipeline step: duplicate marking with GATK MarkDuplicates
