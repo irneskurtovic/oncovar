@@ -12,5 +12,11 @@ Each pipeline step is compared with the [manual run](manual_run.md) from phase 2
 | bwa-mem2 | Properly paired | Normal | 28,040,100 (99.29%) | 28,040,100 (99.29%) | identical |
 | MarkDuplicates | Duplicate read pairs | Tumor | 4,818,837 of 11,193,849 (43.1%) | 4,818,837 of 11,193,849 (43.1%) | identical |
 | MarkDuplicates | Duplicate read pairs | Normal | 5,990,140 of 14,114,504 (42.4%) | 5,990,140 of 14,114,504 (42.4%) | identical |
+| mosdepth | Mean target coverage | Tumor | 88.04x | 88.04x | identical |
+| mosdepth | Mean target coverage | Normal | 114.58x | 114.58x | identical |
+| BQSR | Reported to measured quality | Tumor | 32.79 to 32 | 32.79 to 32 | identical |
+| BQSR | Reported to measured quality | Normal | 32.47 to 31 | 32.47 to 31 | identical |
+| BQSR | Bases used | Tumor | 1,144,002,871 | 1,144,002,871 | identical |
+| BQSR | Bases used | Normal | 1,434,133,626 | 1,434,133,626 | identical |
 
 For MarkDuplicates, the percentage is the GATK value `PERCENT_DUPLICATION`, which also includes unpaired reads.

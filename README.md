@@ -48,13 +48,21 @@ First result (manual run, chr1 only): 142 of 152 truth set variants found (recal
 
 ## Run the pipeline
 
-The pipeline currently has three steps: read QC and trimming with fastp, alignment with bwa-mem2, and duplicate marking with GATK MarkDuplicates. It needs Nextflow, Docker, the chr1 FASTQ files from step 1 of the [manual run](docs/manual_run.md), and the reference `data/ref/chr1.fa` with its bwa-mem2 index.
+The pipeline currently has five steps:
+
+1. read QC and trimming with fastp
+2. alignment with bwa-mem2
+3. duplicate marking with GATK MarkDuplicates
+4. coverage of the exome regions with mosdepth
+5. base quality recalibration with GATK BaseRecalibrator and ApplyBQSR
+
+It needs Nextflow, Docker, the chr1 FASTQ files from step 1 of the [manual run](docs/manual_run.md), and the reference files set in `nextflow.config` with their indexes.
 
 ```bash
 nextflow run main.nf -c conf/laptop.config
 ```
 
-The samples are listed in `assets/samplesheet_chr1.csv`. The fastp reports are written to `results/pipeline/fastp/`, the alignment statistics to `results/pipeline/alignment/` and the duplicate metrics to `results/pipeline/markduplicates/`.
+The samples are listed in `assets/samplesheet_chr1.csv`. The reports of each step are written to `results/pipeline/`. The pipeline results are compared with the manual run in [docs/pipeline_checks.md](docs/pipeline_checks.md).
 
 ## Environment
 
