@@ -57,7 +57,7 @@ The pipeline currently has eight steps:
 5. base quality recalibration with GATK BaseRecalibrator and ApplyBQSR
 6. somatic variant calling with GATK Mutect2
 7. variant filtering with GATK FilterMutectCalls, including contamination and read orientation
-8. variant normalization with bcftools norm, then selection of the PASS variants
+8. variant normalization with GATK LeftAlignAndTrimVariants, then selection of the PASS variants
 
 It needs Nextflow, Docker, the chr1 FASTQ files from step 1 of the [manual run](docs/manual_run.md), and the reference files set in `nextflow.config` with their indexes.
 

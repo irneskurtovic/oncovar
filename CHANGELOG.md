@@ -13,11 +13,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Pipeline step: duplicate marking with GATK MarkDuplicates
 - Pipeline steps: coverage with mosdepth and base quality recalibration with GATK
 - Pipeline steps: somatic variant calling with GATK Mutect2 and filtering with FilterMutectCalls
-- Pipeline step: variant normalization with bcftools norm
+- Pipeline step: variant normalization with GATK LeftAlignAndTrimVariants, which keeps the filter status of each allele
 - Samplesheet check: the pipeline stops if a value is missing, or if a patient does not have exactly one tumor and one normal
 
 ### Changed
 
 - The samplesheet has new columns `patient` and `status` (1 = tumor, 0 = normal), as in nf-core/sarek
 - Tumor and normal are paired by patient, not by the sample names `tumor` and `normal`
-- PASS variants are selected with bcftools after normalization, not with GATK SelectVariants
+- PASS variants are selected after normalization, not before

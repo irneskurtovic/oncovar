@@ -7,7 +7,7 @@ include { MOSDEPTH } from './modules/local/mosdepth'
 include { BQSR } from './modules/local/bqsr'
 include { MUTECT2 } from './modules/local/mutect2'
 include { FILTERMUTECTCALLS } from './modules/local/filtermutectcalls'
-include { BCFTOOLS_NORM } from './modules/local/bcftools_norm'
+include { LEFTALIGNANDTRIMVARIANTS } from './modules/local/leftalignandtrimvariants'
 
 workflow {
     rows = file(params.input).splitCsv(header: true, strip: true)
@@ -62,5 +62,5 @@ workflow {
     // Every patient
     MUTECT2(pairs, reference, targets, gnomad, pon)
     FILTERMUTECTCALLS(pairs.join(MUTECT2.out.calls), reference, common)
-    BCFTOOLS_NORM(FILTERMUTECTCALLS.out.vcf, reference)
+    LEFTALIGNANDTRIMVARIANTS(FILTERMUTECTCALLS.out.vcf, reference)
 }
