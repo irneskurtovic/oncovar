@@ -10,9 +10,14 @@ include { FILTERMUTECTCALLS } from './modules/local/filtermutectcalls'
 include { BCFTOOLS_NORM } from './modules/local/bcftools_norm'
 
 workflow {
-    rows = file(params.input).splitCsv(header: true)
+    rows = file(params.input).splitCsv(header: true, strip: true)
 
     // Stop at the start if the samplesheet is not complete
+    rows.each { row ->
+        if (['patient', 'status', 'sample', 'fastq_1', 'fastq_2'].any { column -> !row[column] }) {
+            error("Every row in ${params.input} needs patient, status, sample, fastq_1 and fastq_2")
+        }
+    }
     rows.groupBy { row -> row.patient }.each { patient, samples ->
         if (samples.collect { row -> row.status }.sort() != ['0', '1']) {
             error("Patient ${patient} needs exactly one normal (status 0) and one tumor (status 1)")

@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Pipeline steps: coverage with mosdepth and base quality recalibration with GATK
 - Pipeline steps: somatic variant calling with GATK Mutect2 and filtering with FilterMutectCalls
 - Pipeline step: variant normalization with bcftools norm
-- Samplesheet check: the pipeline stops if a patient does not have exactly one tumor and one normal
+- Samplesheet check: the pipeline stops if a value is missing, or if a patient does not have exactly one tumor and one normal
 
 ### Changed
 

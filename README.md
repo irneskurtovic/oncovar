@@ -74,7 +74,7 @@ The samples are listed in `assets/samplesheet_chr1.csv`, with one row per sample
 | `sample` | unique sample name |
 | `fastq_1`, `fastq_2` | paths to the paired FASTQ files |
 
-The pipeline stops with an error if a patient does not have exactly one tumor and one normal.
+The pipeline stops with an error if a value is missing, or if a patient does not have exactly one tumor and one normal.
 
 The reports of each step are written to `results/pipeline/`. The pipeline results are compared with the manual run in [docs/pipeline_checks.md](docs/pipeline_checks.md).
 
