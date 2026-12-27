@@ -48,7 +48,7 @@ First result (manual run, chr1 only): 142 of 152 truth set variants found (recal
 
 ## Run the pipeline
 
-The pipeline currently has eight steps:
+The pipeline currently has nine steps:
 
 1. read QC and trimming with fastp
 2. alignment with bwa-mem2
@@ -58,6 +58,7 @@ The pipeline currently has eight steps:
 6. somatic variant calling with GATK Mutect2
 7. variant filtering with GATK FilterMutectCalls, including contamination and read orientation
 8. variant normalization with GATK LeftAlignAndTrimVariants, then selection of the PASS variants
+9. one quality report for all samples with MultiQC
 
 It needs Nextflow, Docker, the chr1 FASTQ files from step 1 of the [manual run](docs/manual_run.md), and the reference files set in `nextflow.config` with their indexes.
 
