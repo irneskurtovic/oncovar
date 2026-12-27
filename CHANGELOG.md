@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Pipeline steps: somatic variant calling with GATK Mutect2 and filtering with FilterMutectCalls
 - Pipeline step: variant normalization with GATK LeftAlignAndTrimVariants, which keeps the filter status of each allele
 - Pipeline step: one quality report for all samples with MultiQC
+- Coverage step: mosdepth also reports the target bases at 200x or more
 - Samplesheet check: the pipeline stops if a value is missing, or if a patient does not have exactly one tumor and one normal
 
 ### Changed
