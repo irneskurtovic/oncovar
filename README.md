@@ -48,7 +48,7 @@ First result (manual run, chr1 only): 142 of 152 truth set variants found (recal
 
 ## Run the pipeline
 
-The pipeline currently has nine steps:
+The pipeline currently has ten steps:
 
 1. read QC and trimming with fastp
 2. alignment with bwa-mem2
@@ -58,7 +58,10 @@ The pipeline currently has nine steps:
 6. somatic variant calling with GATK Mutect2
 7. variant filtering with GATK FilterMutectCalls, including contamination and read orientation
 8. variant normalization with GATK LeftAlignAndTrimVariants, then selection of the PASS variants
-9. one quality report for all samples with MultiQC
+9. identity check of the tumor and the normal with somalier
+10. one quality report for all samples with MultiQC
+
+The identity check uses the somalier concordance and not the relatedness, because loss of heterozygosity in the tumor lowers the relatedness.
 
 It needs Nextflow, Docker, the chr1 FASTQ files from step 1 of the [manual run](docs/manual_run.md), and the reference files set in `nextflow.config` with their indexes.
 
