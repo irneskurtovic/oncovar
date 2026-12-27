@@ -1,0 +1,25 @@
+[project]
+name = "oncovar"
+version = "0.1.0"
+description = "Quality control for a tumor-normal exome pipeline"
+readme = "README.md"
+authors = [
+    { name = "irneskurtovic", email = "349844662+irneskurtovic@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "pyyaml>=6.0.5",
+]
+
+[project.scripts]
+oncovar = "oncovar:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

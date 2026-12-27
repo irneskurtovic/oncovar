@@ -1,0 +1,14 @@
+# Minimum values for whole exome sequencing of a tumor-normal pair.
+# Source: BfArM-MVH/grz-tools, grz-pydantic-models, thresholds.json
+tumor:
+  q30_percent: 85
+  mean_read_length: 70
+  mean_coverage: 200
+  region_coverage: 100
+  regions_percent: 80
+normal:
+  q30_percent: 85
+  mean_read_length: 70
+  mean_coverage: 100
+  region_coverage: 30
+  regions_percent: 80
