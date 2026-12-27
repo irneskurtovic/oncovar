@@ -20,7 +20,7 @@ process MOSDEPTH {
         --threads ${task.cpus} \\
         --no-per-base \\
         --by ${targets} \\
-        --thresholds 30,100 \\
+        --thresholds 30,100,200 \\
         ${sample} ${bam}
     """
 }

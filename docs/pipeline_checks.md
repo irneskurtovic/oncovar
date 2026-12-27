@@ -14,6 +14,8 @@ Each pipeline step is compared with the [manual run](manual_run.md) from phase 2
 | MarkDuplicates | Duplicate read pairs | Normal | 5,990,140 of 14,114,504 (42.4%) | 5,990,140 of 14,114,504 (42.4%) | identical |
 | mosdepth | Mean target coverage | Tumor | 88.04x | 88.04x | identical |
 | mosdepth | Mean target coverage | Normal | 114.58x | 114.58x | identical |
+| mosdepth | Target bases >= 200x | Tumor | not measured | 5.6% | new value |
+| mosdepth | Target bases >= 200x | Normal | not measured | 12.7% | new value |
 | BQSR | Reported to measured quality | Tumor | 32.79 to 32 | 32.79 to 32 | identical |
 | BQSR | Reported to measured quality | Normal | 32.47 to 31 | 32.47 to 31 | identical |
 | BQSR | Bases used | Tumor | 1,144,002,871 | 1,144,002,871 | identical |
