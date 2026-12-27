@@ -9,7 +9,8 @@ include { MUTECT2 } from './modules/local/mutect2'
 include { FILTERMUTECTCALLS } from './modules/local/filtermutectcalls'
 include { LEFTALIGNANDTRIMVARIANTS } from './modules/local/leftalignandtrimvariants'
 include { MULTIQC } from './modules/local/multiqc'
-
+include { SOMALIER_EXTRACT } from './modules/local/somalier_extract'
+include { SOMALIER_RELATE } from './modules/local/somalier_relate'
 workflow {
     rows = file(params.input).splitCsv(header: true, strip: true)
 
@@ -64,9 +65,15 @@ workflow {
     MUTECT2(pairs, reference, targets, gnomad, pon)
     FILTERMUTECTCALLS(pairs.join(MUTECT2.out.calls), reference, common)
     LEFTALIGNANDTRIMVARIANTS(FILTERMUTECTCALLS.out.vcf, reference)
+    // Check that the tumor and the normal are from the same person
+    somalier_sites = tuple(file(params.somalier_sites), file("${params.somalier_sites}.tbi"))
+    SOMALIER_EXTRACT(BQSR.out.bam, reference, somalier_sites)
+    SOMALIER_RELATE(SOMALIER_EXTRACT.out.extract.collect(), somalier_sites)
+
+
     // One report for all samples
     reports = FASTP.out.json
-        .mix(BWAMEM2.out.flagstat, MARKDUPLICATES.out.metrics, MOSDEPTH.out.summary, BQSR.out.table)
+        .mix(BWAMEM2.out.flagstat, MARKDUPLICATES.out.metrics, MOSDEPTH.out.summary, BQSR.out.table, SOMALIER_RELATE.out.pairs, SOMALIER_RELATE.out.samples)
         .collect()
     MULTIQC(reports)
 }

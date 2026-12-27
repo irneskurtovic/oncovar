@@ -20,5 +20,7 @@ Each pipeline step is compared with the [manual run](manual_run.md) from phase 2
 | BQSR | Reported to measured quality | Normal | 32.47 to 31 | 32.47 to 31 | identical |
 | BQSR | Bases used | Tumor | 1,144,002,871 | 1,144,002,871 | identical |
 | BQSR | Bases used | Normal | 1,434,133,626 | 1,434,133,626 | identical |
+| somalier | Concordance | Tumor and normal | not measured | 1.000 | new value |
+| somalier | Sites compared (n) | Tumor and normal | not measured | 1,488 | new value |
 
 For MarkDuplicates, the percentage is the GATK value `PERCENT_DUPLICATION`, which also includes unpaired reads.
