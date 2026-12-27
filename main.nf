@@ -8,6 +8,7 @@ include { BQSR } from './modules/local/bqsr'
 include { MUTECT2 } from './modules/local/mutect2'
 include { FILTERMUTECTCALLS } from './modules/local/filtermutectcalls'
 include { LEFTALIGNANDTRIMVARIANTS } from './modules/local/leftalignandtrimvariants'
+include { MULTIQC } from './modules/local/multiqc'
 
 workflow {
     rows = file(params.input).splitCsv(header: true, strip: true)
@@ -63,4 +64,9 @@ workflow {
     MUTECT2(pairs, reference, targets, gnomad, pon)
     FILTERMUTECTCALLS(pairs.join(MUTECT2.out.calls), reference, common)
     LEFTALIGNANDTRIMVARIANTS(FILTERMUTECTCALLS.out.vcf, reference)
+    // One report for all samples
+    reports = FASTP.out.json
+        .mix(BWAMEM2.out.flagstat, MARKDUPLICATES.out.metrics, MOSDEPTH.out.summary, BQSR.out.table)
+        .collect()
+    MULTIQC(reports)
 }
