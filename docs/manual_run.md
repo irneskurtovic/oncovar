@@ -70,13 +70,17 @@ fastp estimated only 7.8% for the tumor, because it compares sequences and not a
 | Mean coverage | 88.04x | 114.58x |
 | Bases >= 30x | 89.1% | 91.8% |
 | Bases >= 100x | 31.8% | 47.5% |
+| Regions with mean coverage >= 30x | not used | 93.4% |
+| Regions with mean coverage >= 100x | 26.8% | not used |
+
+The BfArM limit of 80% applies to regions, not to single bases. The percentages of bases must not be compared with it.
 
 ## QC decision
 
 | Metric | Tumor threshold | Tumor result | Normal threshold | Normal result |
 | --- | --- | --- | --- | --- |
 | Mean coverage | at least 200x | 88.04x, **FAIL** | at least 100x | 114.58x, PASS |
-| Target regions covered | at least 80% at >= 100x | 31.8%, **FAIL** | at least 80% at >= 30x | 91.8%, PASS |
+| Target regions with enough mean coverage | at least 80% at >= 100x | 26.8%, **FAIL** | at least 80% at >= 30x | 93.4%, PASS |
 | Bases with Q30 or higher | at least 85% | 97.74%, PASS | at least 85% | 97.62%, PASS |
 | Mean read length (R1 / R2) | at least 70 bp | 109 bp / 100 bp, PASS | at least 70 bp | 108 bp / 98 bp, PASS |
 | **Decision** | | **FAIL** | | **PASS** |

@@ -13,7 +13,7 @@ process MOSDEPTH {
     output:
     path "${sample}.mosdepth.summary.txt", emit: summary
     path "${sample}.thresholds.bed.gz", emit: thresholds
-
+    path "${sample}.regions.bed.gz", emit: regions
     script:
     """
     mosdepth \\
