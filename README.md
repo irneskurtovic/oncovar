@@ -82,9 +82,14 @@ The pipeline stops with an error if a value is missing, or if a patient does not
 
 The reports of each step are written to `results/pipeline/`. The pipeline results are compared with the manual run in [docs/pipeline_checks.md](docs/pipeline_checks.md).
 
+## Quality control result
+
+A sample with the result FAIL is a valid result, not a program error. The quality control writes FAIL to its table and ends normally, like the BfArM GRZ_QC_Workflow. It ends with an error only if it cannot do its work, for example if a file is missing or the contamination was not measured.
+
 ## Limitations
 
-The pipeline currently supports exactly one tumor and one normal per patient.
+- The pipeline currently supports exactly one tumor and one normal per patient.
+- The quality control cannot reliably detect a swap of the tumor and the normal.
 
 ## Environment
 
