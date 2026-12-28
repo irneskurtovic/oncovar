@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Samplesheet check: the pipeline stops if a value is missing, or if a patient does not have exactly one tumor and one normal
 - `oncovar qc`: checks of Q30, read length, mean coverage and covered target regions against the BfArM thresholds, and checks of contamination and tumor-normal concordance against published limits
 - Coverage step: mosdepth output `regions.bed.gz` with the mean coverage of each target region
+- `oncovar qc` command: runs all checks for one tumor-normal pair and writes a table with the final result
 
 ### Changed
 

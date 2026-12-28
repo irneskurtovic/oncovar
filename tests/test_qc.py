@@ -4,8 +4,11 @@ import gzip
 import json
 
 import pytest
+import yaml
+from typer.testing import CliRunner
 
 from oncovar import qc
+from oncovar.cli import app
 
 TUMOR_LIMITS = {
     "q30_percent": 85,
@@ -29,12 +32,13 @@ def write_results(folder, coverage, contamination=0.005, concordance=0.99):
 
     raw = {"total_reads": 10, "total_bases": 1000, "q30_bases": 900}
     report = {"summary": {"before_filtering": raw}}
-    (folder / "fastp/tumor.fastp.json").write_text(json.dumps(report))
+    for sample in ["tumor", "normal"]:
+        (folder / f"fastp/{sample}.fastp.json").write_text(json.dumps(report))
 
-    summary = folder / "coverage/tumor.mosdepth.summary.txt"
-    summary.write_text(f"chrom\tmean\ntotal_region\t{coverage}\n")
-    with gzip.open(folder / "coverage/tumor.regions.bed.gz", "wt") as file:
-        file.write(f"chr1\t0\t100\t{coverage}\n")
+        summary = folder / f"coverage/{sample}.mosdepth.summary.txt"
+        summary.write_text(f"chrom\tmean\ntotal_region\t{coverage}\n")
+        with gzip.open(folder / f"coverage/{sample}.regions.bed.gz", "wt") as file:
+            file.write(f"chr1\t0\t100\t{coverage}\n")
 
     table = folder / "mutect2/tumor_vs_normal.contamination.table"
     table.write_text(f"sample\tcontamination\terror\ntumor\t{contamination}\t0.001\n")
@@ -173,3 +177,34 @@ def test_bad_pair_fails_every_check(tmp_path):
     rows = qc.check_pair(tmp_path, "tumor", "normal", PAIR_LIMITS)
 
     assert [row[4] for row in rows] == ["FAIL", "FAIL"]
+
+
+def test_write_table(tmp_path):
+    passed = ("tumor", "Q30 %", 97, ">= 85", "PASS")
+    failed = ("tumor", "mean coverage", 88, ">= 200", "FAIL")
+    output = tmp_path / "qc.tsv"
+
+    qc.write_table([passed, failed], output)
+
+    assert output.read_text().splitlines() == [
+        "sample\tcheck\tvalue\tlimit\tresult",
+        "tumor\tQ30 %\t97.000\t>= 85\tPASS",
+        "tumor\tmean coverage\t88.000\t>= 200\tFAIL",
+        "all\tfinal result\t\t\tFAIL",
+    ]
+
+
+def test_command_with_low_coverage_writes_fail_and_exits_0(tmp_path):
+    write_results(tmp_path, coverage=88)
+    limits = {"tumor": TUMOR_LIMITS, "normal": TUMOR_LIMITS, "pair": PAIR_LIMITS}
+    thresholds = tmp_path / "thresholds.yaml"
+    thresholds.write_text(yaml.safe_dump(limits))
+    output = tmp_path / "qc.tsv"
+
+    command = ["qc", "--results", str(tmp_path), "--tumor", "tumor"]
+    command += ["--normal", "normal", "--thresholds", str(thresholds)]
+    command += ["--output", str(output)]
+    result = CliRunner().invoke(app, command)
+
+    assert result.exit_code == 0
+    assert output.read_text().splitlines()[-1] == "all\tfinal result\t\t\tFAIL"

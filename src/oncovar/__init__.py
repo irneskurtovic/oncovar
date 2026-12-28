@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from oncovar!")
+"""Quality control for a tumor-normal exome pipeline."""

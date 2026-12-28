@@ -82,6 +82,21 @@ The pipeline stops with an error if a value is missing, or if a patient does not
 
 The reports of each step are written to `results/pipeline/`. The pipeline results are compared with the manual run in [docs/pipeline_checks.md](docs/pipeline_checks.md).
 
+## Run the quality control
+
+`oncovar qc` compares the results of one tumor-normal pair with the limits in `conf/thresholds.yaml`. Run the pipeline first, then:
+
+```bash
+uv run oncovar qc \
+  --results results/pipeline \
+  --tumor tumor \
+  --normal normal \
+  --thresholds conf/thresholds.yaml \
+  --output results/pipeline/qc.tsv
+```
+
+It prints all checks and writes them to a tab-separated table. The last line of the table is the final result: PASS, WARN or FAIL.
+
 ## Quality control result
 
 A sample with the result FAIL is a valid result, not a program error. The quality control writes FAIL to its table and ends normally, like the BfArM GRZ_QC_Workflow. It ends with an error only if it cannot do its work, for example if a file is missing or the contamination was not measured.

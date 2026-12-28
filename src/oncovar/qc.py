@@ -5,8 +5,6 @@ import gzip
 import json
 from pathlib import Path
 
-import yaml
-
 
 def read_q30_percent(fastp_json: Path) -> float:
     """Return the percentage of raw bases with quality 30 or higher."""
@@ -161,14 +159,11 @@ def final_result(rows: list[tuple]) -> str:
     return "PASS"
 
 
-if __name__ == "__main__":
-    folder = Path("results/pipeline")
-    thresholds = yaml.safe_load(Path("conf/thresholds.yaml").read_text())
-
-    rows = check_sample(folder, "tumor", thresholds["tumor"])
-    rows += check_sample(folder, "normal", thresholds["normal"])
-    rows += check_pair(folder, "tumor", "normal", thresholds["pair"])
-
-    for sample, name, value, limit, result in rows:
-        print(f"{sample:<16} {name:<16} {value:>8.3f}  {limit:<8} {result}")
-    print(f"\nRESULT: {final_result(rows)}")
+def write_table(rows: list[tuple], output: Path) -> None:
+    """Write all checks and the final result to a tab-separated file."""
+    with open(output, "w", newline="") as file:
+        writer = csv.writer(file, delimiter="\t", lineterminator="\n")
+        writer.writerow(["sample", "check", "value", "limit", "result"])
+        for sample, name, value, limit, result in rows:
+            writer.writerow([sample, name, f"{value:.3f}", limit, result])
+        writer.writerow(["all", "final result", "", "", final_result(rows)])
