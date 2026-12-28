@@ -95,6 +95,8 @@ A sample with the result FAIL is a valid result, not a program error. The qualit
 
 Setup and tool versions are described in [docs/environment.md](docs/environment.md).
 
+Run the tests with `uv run pytest`.
+
 ## License
 
 [MIT](LICENSE)
